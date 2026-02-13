@@ -1,0 +1,42 @@
+{
+  "required" : [ "customerId", "varBookingStartDateTime", "varNumofGuests", "varResturantId" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "customerId" : {
+      "title" : "customerId",
+      "description" : "Save the customerID",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varBookingStartDateTime" : {
+      "title" : "varBookingStartDateTime",
+      "description" : "This will store when the user wants to make a booking.",
+      "lightning:type" : "lightning__dateTimeStringType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varNotes" : {
+      "title" : "varNotes",
+      "description" : "Var to capture additional note.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varNumofGuests" : {
+      "title" : "varNumofGuests",
+      "description" : "This will save the guest count while booking a resturant.",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varResturantId" : {
+      "title" : "varResturantId",
+      "description" : "It will Save resturant Id, which is the Salesforce Account ID.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

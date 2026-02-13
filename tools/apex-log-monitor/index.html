@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apex Log Monitor</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --success: #3fb950;
+      --error: #f85149;
+      --warn: #d29922;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0 0 16px;
+      color: var(--accent);
+    }
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 14px;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover {
+      background: #21262d;
+      border-color: var(--accent);
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.primary:hover { opacity: 0.9; }
+    button.danger { border-color: var(--error); color: var(--error); }
+    button.danger:hover { background: rgba(248,81,73,0.1); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .org-select {
+      padding: 10px 14px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      min-width: 220px;
+      cursor: pointer;
+    }
+    .panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      min-height: 60vh;
+    }
+    @media (max-width: 900px) { .panels { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .panel-body {
+      flex: 1;
+      overflow: auto;
+      padding: 16px;
+    }
+    .log-view {
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .log-view .error-line { color: var(--error); font-weight: 600; }
+    .log-view .warn-line { color: var(--warn); }
+    .analysis-view {
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .analysis-view .ok { color: var(--success); }
+    .analysis-view .err { color: var(--error); }
+    .analysis-view code, .log-path-hint code {
+      background: var(--border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 12px;
+    }
+    .status.running { color: var(--success); }
+  </style>
+</head>
+<body>
+  <h1>🔍 Apex Log Monitor</h1>
+  <p style="color: var(--muted); font-size: 14px; margin: 0 0 16px;">
+    Stream debug logs from your Salesforce org and analyze them for errors.
+  </p>
+  <div class="toolbar">
+    <select class="org-select" id="orgSelect" title="Select a connected org">
+      <option value="">Loading orgs… (may take 10–30s)</option>
+    </select>
+    <button id="btnRefreshOrgs" title="Refresh org list">Refresh</button>
+    <button id="btnStart" class="primary">Start Log Tail</button>
+    <button id="btnStop" class="danger">Stop</button>
+    <button id="btnAnalyze">Analyze</button>
+    <span id="status" class="status"></span>
+  </div>
+  <div class="panels">
+    <div class="panel">
+      <div class="panel-header">Real-time Log Output</div>
+      <div class="panel-body">
+        <div id="logView" class="log-view">(Log output will appear here when you start the tail)</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header">Analysis (Salesforce MCP)</div>
+      <div class="panel-body">
+        <div id="logPathHint" class="log-path-hint" style="display:none; margin-bottom: 12px; font-size: 12px; color: var(--muted);"></div>
+        <div id="analysisView" class="analysis-view">Logs are saved to <code>.debugforce/logs/apex-tail.log</code>. In Cursor chat, reference the file (<code>@.debugforce/logs/apex-tail.log</code>) and ask to analyze it. Use Salesforce MCP for org queries, Apex runs, or deployments.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const orgSelect = document.getElementById('orgSelect');
+    const btnRefreshOrgs = document.getElementById('btnRefreshOrgs');
+    const btnStart = document.getElementById('btnStart');
+    const btnStop = document.getElementById('btnStop');
+    const btnAnalyze = document.getElementById('btnAnalyze');
+    const status = document.getElementById('status');
+    const logView = document.getElementById('logView');
+    const analysisView = document.getElementById('analysisView');
+    const logPathHint = document.getElementById('logPathHint');
+
+    let pollInterval = null;
+
+    function setStatus(msg, isRunning) {
+      status.textContent = msg;
+      status.className = 'status' + (isRunning ? ' running' : '');
+    }
+
+    async function api(path, method = 'GET', body = null) {
+      const opts = { method };
+      if (body) {
+        opts.headers = { 'Content-Type': 'application/json' };
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(path, opts);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || res.statusText);
+      return data;
+    }
+
+    function escapeHtml(s) {
+      const div = document.createElement('div');
+      div.textContent = s;
+      return div.innerHTML;
+    }
+
+    function highlightErrors(text) {
+      const errorRe = /\|\s*(EXCEPTION_THROWN|FATAL_ERROR|UNHANDLED_EXCEPTION|VALIDATION_FAIL)\s*\|/g;
+      const warnRe = /\|\s*(VALIDATION_FORMULA|LIMIT_USAGE)\s*\|/g;
+      return escapeHtml(text)
+        .replace(errorRe, '<span class="error-line">$&</span>')
+        .replace(warnRe, '<span class="warn-line">$&</span>');
+    }
+
+    async function fetchLogs() {
+      try {
+        const { logs, logPath } = await api('/api/logs');
+        logView.innerHTML = logs ? highlightErrors(logs) : '(No logs yet)';
+        logView.scrollTop = logView.scrollHeight;
+        if (logPath) {
+          logPathHint.textContent = `Saved to ${logPath} — In Cursor: @${logPath} and ask to analyze`;
+          logPathHint.style.display = 'block';
+        } else {
+          logPathHint.style.display = 'none';
+        }
+      } catch (e) {
+        logView.textContent = 'Error fetching logs: ' + e.message;
+      }
+    }
+
+    async function loadOrgs(forceRefresh = false) {
+      if (forceRefresh) orgSelect.innerHTML = '<option value="">Refreshing…</option>';
+      try {
+        const { orgs } = await api('/api/orgs' + (forceRefresh ? '?refresh=1' : ''));
+        orgSelect.innerHTML = '<option value="">(Use default org)</option>';
+        orgs.forEach((o) => {
+          const opt = document.createElement('option');
+          opt.value = o.alias;
+          opt.textContent = o.alias + (o.username !== o.alias ? ' (' + o.username + ')' : '');
+          orgSelect.appendChild(opt);
+        });
+      } catch (e) {
+        orgSelect.innerHTML = '<option value="">Error loading orgs</option>';
+        orgSelect.title = e.message;
+      }
+    }
+
+    btnRefreshOrgs.onclick = () => loadOrgs(true);
+
+    btnStart.onclick = async () => {
+      btnStart.disabled = true;
+      setStatus('Starting…', false);
+      try {
+        const org = orgSelect.value?.trim() || undefined;
+        await api('/api/start', 'POST', { org });
+        setStatus('Tailing logs…', true);
+        pollInterval = setInterval(fetchLogs, 500);
+      } catch (e) {
+        setStatus('Error: ' + e.message, false);
+        btnStart.disabled = false;
+      } finally {
+        btnStart.disabled = false;
+      }
+    };
+
+    btnStop.onclick = async () => {
+      if (pollInterval) {
+        clearInterval(pollInterval);
+        pollInterval = null;
+      }
+      await api('/api/stop', 'POST').catch(() => {});
+      setStatus('Stopped', false);
+    };
+
+    btnAnalyze.onclick = async () => {
+      try {
+        const { logs } = await api('/api/logs');
+        const content = logs || '';
+        if (!content.trim()) {
+          analysisView.innerHTML = '<span class="warn-line">No logs to analyze. Start the log tail and wait for some output.</span>';
+          return;
+        }
+        analysisView.textContent = 'Analyzing…';
+        const { report, errors } = await api('/api/analyze', 'POST', { logContent: content });
+        analysisView.innerHTML = escapeHtml(report)
+          .replace(/✅/g, '<span class="ok">✅</span>')
+          .replace(/🚨/g, '<span class="err">🚨</span>');
+      } catch (e) {
+        analysisView.textContent = 'Error: ' + e.message;
+      }
+    };
+
+    loadOrgs();
+    fetchLogs();
+  </script>
+</body>
+</html>

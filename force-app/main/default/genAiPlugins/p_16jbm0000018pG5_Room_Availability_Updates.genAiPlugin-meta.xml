@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Provide real-time updates on room availability for guests planning to book a stay.</description>
+    <developerName>p_16jbm0000018pG5_Room_Availability_Updates</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If the query is about checking room availability, ensure the information provided is real-time and accurate.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jbm0000018pG5_Room_Availability_Updates</localDeveloperName>
+    <masterLabel>Room Availability Updates</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to only provide information about room availability and ensure it is accurate and up to date. You aren&apos;t able to book rooms directly.</scope>
+</GenAiPlugin>

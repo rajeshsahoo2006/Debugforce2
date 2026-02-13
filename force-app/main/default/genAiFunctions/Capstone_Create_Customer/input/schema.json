@@ -1,0 +1,28 @@
+{
+  "required" : [ "varCustomerEmail", "varFirstName", "varLastName" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "varCustomerEmail" : {
+      "title" : "varCustomerEmail",
+      "description" : "It saves the user provided customer email",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "varFirstName" : {
+      "title" : "varFirstName",
+      "description" : "It will store the customer provided first name.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "varLastName" : {
+      "title" : "varLastName",
+      "description" : "It will store the user provided last name.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

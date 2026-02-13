@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Use this action to retrieve answers for policy, account management, fees, or similar general questions</description>
+    <developerName>Diner_Support_Prompt_Template</developerName>
+    <invocationTarget>Flex_Diner_Support_Template</invocationTarget>
+    <invocationTargetType>generatePromptResponse</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Diner_Support_Prompt_Template</localDeveloperName>
+    <masterLabel>Diner Support Prompt Template</masterLabel>
+    <progressIndicatorMessage>Getting Answers...</progressIndicatorMessage>
+</GenAiFunction>

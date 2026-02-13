@@ -1,0 +1,14 @@
+{
+  "required" : [ "userInputZip" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "userInputZip" : {
+      "title" : "userInputZip",
+      "description" : "When the user Zip code as input, the system will look for the nearby restaurants for the Zip code.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

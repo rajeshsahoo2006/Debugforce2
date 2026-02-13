@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>The Flow will accept a Name or Zip and return the List of resturnants</description>
+    <developerName>Get_Resturnats_By_Name_and_Zip</developerName>
+    <invocationTarget>Get_Resturnats_By_Name_and_Zip</invocationTarget>
+    <invocationTargetType>flow</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Get_Resturnats_By_Name_and_Zip</localDeveloperName>
+    <masterLabel>Get Resturnats By Name and Zip</masterLabel>
+    <progressIndicatorMessage>Searching ..</progressIndicatorMessage>
+</GenAiFunction>

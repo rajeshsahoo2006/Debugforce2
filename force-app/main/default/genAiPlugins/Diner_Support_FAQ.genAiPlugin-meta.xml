@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Handles frequently asked questions, policy inquiries, and general account or rule-related questions.</description>
+    <developerName>Diner_Support_FAQ</developerName>
+    <genAiPluginInstructions>
+        <description>Provide clear and concise answers to frequently asked questions.</description>
+        <developerName>instruction_0_1769560092886</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0_1769560092886</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Reference relevant policies or rules when addressing user inquiries.</description>
+        <developerName>instruction_1_1769560092894</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1_1769560092894</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>If unsure about a policy or rule, suggest escalating the query to an agent.</description>
+        <developerName>instruction_2_1769560092894</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_2_1769560092894</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Ask clarifying questions to ensure accurate understanding of the user&apos;s request.</description>
+        <developerName>instruction_3_1769560092894</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_3_1769560092894</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>Diner_Support_FAQ</localDeveloperName>
+    <masterLabel>Diner Support FAQ</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>My job is to provide accurate answers to FAQs, explain policies, and assist with general account or rule-related inquiries. I will not handle requests outside of these areas.</scope>
+</GenAiPlugin>

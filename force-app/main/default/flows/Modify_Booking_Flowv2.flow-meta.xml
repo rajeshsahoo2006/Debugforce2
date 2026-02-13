@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Booking_ID</name>
+        <label>Assign Booking ID</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>ModifyBookingRecord.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>bookingId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_If_Date_Change</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Guest_Count_Change</name>
+        <label>Assign Guest Count Change</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>ModifyBookingRecord.Num_of_Guests__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>userInputModifyGuestCount</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_If_Guest_Want_to_Calcel</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>AssignDateChange</name>
+        <label>AssignDateChange</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>ModifyBookingRecord.Start_DateTime__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>userInputNewDate</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_If_Guest_Count_Change</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assignment_4</name>
+        <label>Assignment 4</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>ModifyBookingRecord.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Cancelled</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Modify</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assignment_5</name>
+        <label>Assignment 5</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>modifyResponse</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Error in Modifying the Booking.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assignment_6</name>
+        <label>Assignment 6</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>modifyResponse</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Booking Changed Successfully.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <constants>
+        <name>Booking_not_found_error_string</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>I&apos;m sorry, I couldn&apos;t find that booking. Could you please check the reservation id?</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <description>This Will Check if the Date has Change then it will update the Record Start Time</description>
+        <name>Check_If_Date_Change</name>
+        <label>Check If Date Change</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_If_Guest_Count_Change</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Date_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>userInputNewDate</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AssignDateChange</targetReference>
+            </connector>
+            <label>Date Changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>This Will Check if the Guest Count has Changed then it will update the Record Start Time</description>
+        <name>Check_If_Guest_Count_Change</name>
+        <label>Check If Guest Count Change</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_If_Guest_Want_to_Calcel</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Guest_Count_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>userInputModifyGuestCount</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Guest_Count_Change</targetReference>
+            </connector>
+            <label>Guest Count Changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>This Will Check if the Guest Request For Cancellation</description>
+        <name>Check_If_Guest_Want_to_Calcel</name>
+        <label>Check If Guest Want to Calcel</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Modify</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Guest_Request_Cancel</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>userCacellationRequest</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assignment_4</targetReference>
+            </connector>
+            <label>Guest Request Cancel</label>
+        </rules>
+    </decisions>
+    <description>Allows the agent to modify a booking</description>
+    <environments>Default</environments>
+    <interviewLabel>Modify Booking Flowv2 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Modify Booking Flowv2 Capstone</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Modify</name>
+        <label>Modify</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Assignment_6</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Assignment_5</targetReference>
+        </faultConnector>
+        <inputReference>ModifyBookingRecord</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Assign_Booking_ID</targetReference>
+        </connector>
+    </start>
+    <status>Draft</status>
+    <variables>
+        <name>Booking_not_found_error</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>This will store the booking ID for which it will modify the booking</description>
+        <name>bookingId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>bookingReservationId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>customerid</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>ModifyBookingRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Booking__c</objectType>
+    </variables>
+    <variables>
+        <description>This will store the Flow Operation, whether it successfully or Not.</description>
+        <name>modifyResponse</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>NewDate</name>
+        <dataType>DateTime</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>This Variable will set true if the user request for a cancellation.</description>
+        <name>userCacellationRequest</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>This will store the total guest count the user wants to update.</description>
+        <name>userInputModifyGuestCount</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <description>This will store the data and time the user wants to change in the Booking record in YYYY-MM-DDTHH:MM:SS UTC format</description>
+        <name>userInputNewDate</name>
+        <dataType>DateTime</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

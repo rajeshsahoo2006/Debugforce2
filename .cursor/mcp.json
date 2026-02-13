@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "salesforce": {
+      "command": "/Users/rsahoo/.nvm/versions/node/v22.8.0/bin/node",
+      "args": ["/Users/rsahoo/Documents/FDE Capstone/CapstoneFDEProject/CapstoneCode/scripts/mcp/salesforce-sf-mcp-server.js"],
+      "env": {
+        "HOME": "/Users/rsahoo/Documents/FDE Capstone/CapstoneFDEProject/CapstoneCode",
+        "SF_TARGET_ORG": "capstonesdosand",
+        "SF_BIN": "/Users/rsahoo/.nvm/versions/node/v22.8.0/bin/sf"
+      }
+    },
+    "deployment-buddy": {
+      "command": "node",
+      "args": ["/Users/rsahoo/Downloads/DeploymentBuddy/dist/server/index.js"],
+      "env": {
+        "SF_PROJECT_PATH": "/Users/rsahoo/Documents/FDE Capstone/CapstoneFDEProject/CapstoneCode",
+        "SF_DEFAULT_ORG": "capstonesdosand"
+      }
+    },
+    "Salesforce DX": {
+      "command": "npx",
+      "args": ["-y", "@salesforce/mcp@latest", "--orgs", "capstonesdosand", "--toolsets", "orgs,metadata,data,users", "--tools", "run_apex_test", "--allow-non-ga-tools"],
+      "env": {
+        "npm_config_cache": "/tmp/npm-cache"
+      }
+    },
+    "Debugforce": {
+      "command": "node",
+      "args": ["/Users/rsahoo/Documents/Debugforce/debugforce-mcp/dist/index.js"],
+      "cwd": "/Users/rsahoo/Documents/Sample"
+    }
+  }
+}

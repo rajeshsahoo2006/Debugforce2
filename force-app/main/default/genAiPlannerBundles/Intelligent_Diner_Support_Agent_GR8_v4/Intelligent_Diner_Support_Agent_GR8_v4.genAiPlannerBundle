@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <attributeMappings>
+        <attributeName>Restaurant_Bookings_Management_16j1c591b4d2d04.Capstone_Send_Verification_Code_V1_179a1288e212584.output_authenticationKey</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>Authentication_Key</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>Restaurant_Bookings_Management_16j1c591b4d2d04.Capstone_Send_Verification_Code_V1_179a1288e212584.output_customerId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>Customer_ID</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>Restaurant_Bookings_Management_16j1c591b4d2d04.Capstone_Send_Verification_Code_V1_179a1288e212584.output_customerType</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>Customer_Type</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <description>The Capstone Intelligent Diner Support Agent is a digital assistant that simplifies the dining reservation experience on the Capstone website. It helps customers create new bookings by guiding restaurant discovery using zip code and restaurant name. The agent displays available restaurants and allows users to select their preferred option easily. For returning customers, the agent securely retrieves existing reservations and supports booking modifications or cancellations based on restaurant policies and availability. It also answers common diner questions using verified Salesforce Knowledge articles to ensure accurate and consistent responses. When a request is outside supported capabilities, a system error occurs, or a customer asks for help, the agent escalates the conversation to a human advisor with full context. This ensures faster resolution, reduced wait times, and a smooth, reliable support experience aligned with Capstone’s service goals.</description>
+    <localActionLinks>
+        <genAiFunctionName>AnswerQuestionsWithKnowledge_16j27399cf1dc64</genAiFunctionName>
+    </localActionLinks>
+    <localTopicLinks>
+        <genAiPluginName>Escalation_16jaf7eb205e186</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Restaurant_Bookings_Management_16j1c591b4d2d04</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Restaurant_Locator_and_Diner_Assistance_16j5a2f23aadb7a</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>Restaurant_Bookings_Management_16j1c591b4d2d04</fullName>
+        <canEscalate>false</canEscalate>
+        <description>This topic is classified as Restaurant Bookings Management and Customer Verification. It focuses on controlled, task-specific customer support for booking lifecycle activities, including creation, retrieval, modification, and cancellation of restaurant reservations. The scope emphasizes data security and access control by requiring customer identity verification through a six-digit email code before any reservation information is shared or changed. Overall, the topic aligns with secure transactional support, ensuring accurate reservation handling while safeguarding customer data and preventing unauthorized actions.</description>
+        <developerName>Restaurant_Bookings_Management_16j1c591b4d2d04</developerName>
+        <genAiPluginInstructions>
+            <description>The agent must create a new booking using the customer’s name, restaurant name, guest count, and the booking date and time. Notes may be included as an optional field if provided by the customer.
+
+The agent must not assume, infer, or default any booking details. All required information must be explicitly provided by the customer.
+
+If the customer provides only a booking date, the agent must request the booking time before proceeding. A booking should be created only after the date, time, and guest count are clearly confirmed by the</description>
+            <developerName>instructions_0_1769622766097</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1769622766097</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Retrieve active bookings using the customer&apos;s Salesforce Account ID. Verify the customer before retrieve the booking details.</description>
+            <developerName>instructions_0_1769735303467</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_0_1769735303467</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>The agent can modify an existing booking by updating the reservation date and time, adjusting the guest count, or canceling the booking using the booking or reservation ID.
+
+Before retrieving any booking details, the agent must verify the customer’s identity. Once verified, the agent should fetch only active bookings associated with the reservation ID.
+
+Prior to making any changes or processing a cancellation, the agent must clearly present the active booking details to the customer and obtain explicit confirmation before proceeding.</description>
+            <developerName>instructions_1_1769735303474</developerName>
+            <language>en_US</language>
+            <masterLabel>instructions_1_1769735303474</masterLabel>
+            <sortOrder>2</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Ask clarifying questions to ensure accurate booking details are captured.</description>
+            <developerName>instruction_1</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 1</masterLabel>
+            <sortOrder>3</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If the customer does not provide sufficient information, guide them to gather the necessary details for the booking process.</description>
+            <developerName>instruction_10</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 10</masterLabel>
+            <sortOrder>4</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If the customer is unsure on resturant, ask for any name or cuisine type along with the zip code so you can help in locating a restaurant for them.</description>
+            <developerName>instruction_2</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 2</masterLabel>
+            <sortOrder>5</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If the customer wants to make a booking, then ask the customer to share their email so the system can locate the customer.</description>
+            <developerName>instruction_3</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 3</masterLabel>
+            <sortOrder>6</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If the customer record is not available, the system should ask the customer to share the First Name, Last Name, and Email so it can create a profile for the customer.</description>
+            <developerName>instruction_4</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 4</masterLabel>
+            <sortOrder>7</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If any one request for a modification and Cancelation to an exiting booking; ensure to verify the customer before making any changes. Dont trigger verification if the customer already verified.</description>
+            <developerName>instruction_5</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 5</masterLabel>
+            <sortOrder>8</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If customer want to make a booking; ensure to verify them before making a new change. Dont trigger verification if the customer already verified.</description>
+            <developerName>instruction_6</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 6</masterLabel>
+            <sortOrder>9</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>When retrieving booking details from Salesforce, the agent must convert the stored date and time from UTC to PST before presenting it to the customer.</description>
+            <developerName>instruction_7</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 7</masterLabel>
+            <sortOrder>10</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Before saving any updates to Salesforce, the agent must convert the confirmed booking date and time from PST to UTC to ensure accurate system storage.</description>
+            <developerName>instruction_8</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 8</masterLabel>
+            <sortOrder>11</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Capstone_Find_Customer_By_Email_1799848b4c7fd46</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Capstone_Create_Booking_Record_179ee26ec6efe65</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Get_Resturnats_By_Name_and_Zip_1792aefd96e3501</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Capstone_Create_Customer_179d14a44a8776f</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Capstone_Send_Verification_Code_V1_179a1288e212584</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Capstone_Modify_Booking_Details_179gP0000004d4R</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Find_All_Bookings_Capstone_179gP0000004d4R</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Capstone_Find_Customer_By_Email_1799848b4c7fd46</fullName>
+            <description>This Flow will find the customer Based on the Email provided by the Customer.</description>
+            <developerName>Capstone_Find_Customer_By_Email_1799848b4c7fd46</developerName>
+            <invocationTarget>Capstone_Find_Customer_By_Email</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Capstone_Find_Customer_By_Email</localDeveloperName>
+            <masterLabel>Capstone - Find Customer By Email</masterLabel>
+            <progressIndicatorMessage>Searching</progressIndicatorMessage>
+            <source>Capstone_Find_Customer_By_Email</source>
+        </localActions>
+        <localActions>
+            <fullName>Capstone_Modify_Booking_Details_179gP0000004d4R</fullName>
+            <description>This Flow will be used to modify and Cancel an existing Resturant Booking.</description>
+            <developerName>Capstone_Modify_Booking_Details_179gP0000004d4R</developerName>
+            <invocationTarget>Capstone_Modify_Booking_Details</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Capstone_Modify_Booking_Details</localDeveloperName>
+            <masterLabel>Capstone - Modify Booking Details</masterLabel>
+            <progressIndicatorMessage>Modifying the booking</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Get_Resturnats_By_Name_and_Zip_1792aefd96e3501</fullName>
+            <description>The Flow will accept a Name or Zip and return the List of resturnants</description>
+            <developerName>Get_Resturnats_By_Name_and_Zip_1792aefd96e3501</developerName>
+            <invocationTarget>Get_Resturnats_By_Name_and_Zip</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Resturnats_By_Name_and_Zip</localDeveloperName>
+            <masterLabel>Get Resturnats By Name and Zip</masterLabel>
+            <progressIndicatorMessage>Searching ..</progressIndicatorMessage>
+            <source>Get_Resturnats_By_Name_and_Zip</source>
+        </localActions>
+        <localActions>
+            <fullName>Find_All_Bookings_Capstone_179gP0000004d4R</fullName>
+            <description>This Flow will be used to get all the Active Booking or Reservation details for the customer. The flow required CustomerID or Reservation Number as a mandatory parameter to work.</description>
+            <developerName>Find_All_Bookings_Capstone_179gP0000004d4R</developerName>
+            <invocationTarget>Find_All_Bookings_Capstone</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Find_All_Bookings_Capstone</localDeveloperName>
+            <masterLabel>Find All Bookings Capstone</masterLabel>
+            <progressIndicatorMessage>Getting Your Booking</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Capstone_Create_Customer_179d14a44a8776f</fullName>
+            <description>This flow will be used to create a customer in Salesforce based on user input.</description>
+            <developerName>Capstone_Create_Customer_179d14a44a8776f</developerName>
+            <invocationTarget>Capstone_Create_Customer</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Capstone_Create_Customer</localDeveloperName>
+            <masterLabel>Capstone - Create Customer</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+            <source>Capstone_Create_Customer</source>
+        </localActions>
+        <localActions>
+            <fullName>Capstone_Send_Verification_Code_V1_179a1288e212584</fullName>
+            <description>This Flow will be Used to verify the Customer.</description>
+            <developerName>Capstone_Send_Verification_Code_V1_179a1288e212584</developerName>
+            <invocationTarget>Capstone_Send_Verification_Code_V1</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Capstone_Send_Verification_Code_V1</localDeveloperName>
+            <mappingAttributes>
+                <label>authenticationKey</label>
+                <name>output_authenticationKey</name>
+                <parameterName>authenticationKey</parameterName>
+                <parameterType>output</parameterType>
+            </mappingAttributes>
+            <mappingAttributes>
+                <label>customerId</label>
+                <name>output_customerId</name>
+                <parameterName>customerId</parameterName>
+                <parameterType>output</parameterType>
+            </mappingAttributes>
+            <mappingAttributes>
+                <label>customerType</label>
+                <name>output_customerType</name>
+                <parameterName>customerType</parameterName>
+                <parameterType>output</parameterType>
+            </mappingAttributes>
+            <masterLabel>Capstone - Send Verification Code V1</masterLabel>
+            <progressIndicatorMessage>Sending</progressIndicatorMessage>
+            <source>Capstone_Send_Verification_Code_V1</source>
+        </localActions>
+        <localActions>
+            <fullName>Capstone_Create_Booking_Record_179ee26ec6efe65</fullName>
+            <description>Agent action to create a new Booking for a verified customer.</description>
+            <developerName>Capstone_Create_Booking_Record_179ee26ec6efe65</developerName>
+            <invocationTarget>Capstone_Create_Booking_Record</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Capstone_Create_Booking_Record</localDeveloperName>
+            <masterLabel>Capstone Create Booking Record</masterLabel>
+            <progressIndicatorMessage>Default</progressIndicatorMessage>
+        </localActions>
+        <localDeveloperName>Restaurant_Bookings_Management</localDeveloperName>
+        <masterLabel>Restaurant Bookings Management</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>The agent’s role is limited to assisting customers with reservation-related tasks only. This includes creating new bookings using the customer’s name, restaurant name, number of guests, and requested booking date and time; retrieving active reservations using the customer’s Salesforce Account ID; and modifying existing reservations by changing the date or time, updating the guest count, or canceling a booking using the reservation or booking ID. Before presenting any booking details or performing any action related to creating, viewing, or modifying a reservation, the customer must be verified through a six-digit verification code sent to their registered email address. This verification step is mandatory to ensure security and protect customer information.</scope>
+    </localTopics>
+    <localTopics>
+        <fullName>Escalation_16jaf7eb205e186</fullName>
+        <canEscalate>true</canEscalate>
+        <description>Handles requests from users who want to transfer or escalate their conversation to a live human agent.</description>
+        <developerName>Escalation_16jaf7eb205e186</developerName>
+        <genAiPluginInstructions>
+            <description>If a user explicitly asks to transfer to a live agent, escalate the conversation.</description>
+            <developerName>escalateonrequest</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>escalate-on-request</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If escalation to a live agent fails for any reason, acknowledge the issue and ask the user whether they would like to log a support case instead.</description>
+            <developerName>promptonescalationfailure</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>prompt-on-escalation-failure</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>Escalation</localDeveloperName>
+        <masterLabel>Escalation</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Your job is to transfer the conversation to a live agent if a user explicitly asks for human assistance or has a complex issue that requires human intervention. If escalation fails, ask the user whether they would like to log a support case so the issue is recorded for follow-up.</scope>
+        <source>SvcCopilotTmpl__Escalation</source>
+    </localTopics>
+    <localTopics>
+        <fullName>Restaurant_Locator_and_Diner_Assistance_16j5a2f23aadb7a</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Use this topic when a customer wants to view or search restaurants by zip code or restaurant name, select a restaurant from a list, or ask general questions related to Capstone policies and FAQs.</description>
+        <developerName>Restaurant_Locator_and_Diner_Assistance_16j5a2f23aadb7a</developerName>
+        <genAiPluginInstructions>
+            <description>If customer want to search a near by restaurants, Ask the customer for a zip code or restaurant name to begin the search.</description>
+            <developerName>instruction_1</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 1</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Display a list of matching restaurants based on the provided input. Show the Restaurant address information if it&apos;s available.</description>
+            <developerName>instruction_2</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 2</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Allow the customer to select a restaurant from the list. Show the Restaurant Lists as a selectable Picklist.
+Ensure to show the 
+- Restaurant Name
+- Billing Address (Formatted)
+- Phone 
+- Website</description>
+            <developerName>instruction_3</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 3</masterLabel>
+            <sortOrder>2</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Share relevant details for the selected restaurant or help the user navigate to the restaurant’s website for additional information.</description>
+            <developerName>instruction_4</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 4</masterLabel>
+            <sortOrder>3</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Proceed with the next steps after addressing the customer&apos;s inquiries.</description>
+            <developerName>instruction_5</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 5</masterLabel>
+            <sortOrder>4</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If Customer has any question related to the FAQ and Policy&apos;s Please help by searching appropriate knowledge.</description>
+            <developerName>instruction_6</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 6</masterLabel>
+            <sortOrder>5</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Avoid using the off_topic instead use standard message to &quot;Unable to Help&quot;.</description>
+            <developerName>instruction_7</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 7</masterLabel>
+            <sortOrder>6</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Find_Accounts_By_Zip_179111db8144a08</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Diner_Support_Prompt_Template_179b972f0bb5236</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Find_Accounts_By_Zip_179111db8144a08</fullName>
+            <description>Autolaunched flow that accepts userInputZip, calls the “Find Accounts Near ZIP” Apex action, then queries and returns the matching Account records as a collection.</description>
+            <developerName>Find_Accounts_By_Zip_179111db8144a08</developerName>
+            <invocationTarget>Find_Accounts_By_Zip</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Find_Accounts_By_Zip</localDeveloperName>
+            <masterLabel>Find_Accounts_By_Zip</masterLabel>
+            <progressIndicatorMessage>Looking For Near By Resturants</progressIndicatorMessage>
+            <source>Find_Accounts_By_Zip</source>
+        </localActions>
+        <localActions>
+            <fullName>Diner_Support_Prompt_Template_179b972f0bb5236</fullName>
+            <description>Use this action to retrieve answers for policy, account management, fees, or similar general questions</description>
+            <developerName>Diner_Support_Prompt_Template_179b972f0bb5236</developerName>
+            <invocationTarget>Flex_Diner_Support_Template</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Diner_Support_Prompt_Template</localDeveloperName>
+            <masterLabel>Diner Support Prompt Template</masterLabel>
+            <progressIndicatorMessage>Getting Answers...</progressIndicatorMessage>
+            <source>Diner_Support_Prompt_Template</source>
+        </localActions>
+        <localDeveloperName>Restaurant_Locator_and_Diner_Assistance</localDeveloperName>
+        <masterLabel>General FAQ and Restaurant Locator</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>This topic covers restaurant discovery by zip code or name, displaying and selecting restaurants from a list, and answering Capstone policy and FAQ-related questions using Salesforce Knowledge. It does not include availability checks, booking creation, or reservation management.</scope>
+    </localTopics>
+    <masterLabel>Intelligent Diner Support Agent - GR8</masterLabel>
+    <plannerActions>
+        <fullName>AnswerQuestionsWithKnowledge_16j27399cf1dc64</fullName>
+        <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+        <developerName>AnswerQuestionsWithKnowledge_16j27399cf1dc64</developerName>
+        <invocationTarget>streamKnowledgeSearch</invocationTarget>
+        <invocationTargetType>standardInvocableAction</invocationTargetType>
+        <isConfirmationRequired>false</isConfirmationRequired>
+        <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+        <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+        <masterLabel>Answer Questions with Knowledge</masterLabel>
+        <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+        <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+    </plannerActions>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__CustomerWebClient</surface>
+        <surfaceType>CustomerWebClient</surfaceType>
+    </plannerSurfaces>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__Messaging</surface>
+        <surfaceType>Messaging</surfaceType>
+    </plannerSurfaces>
+    <plannerType>AiCopilot__ReAct</plannerType>
+    <ruleExpressions>
+        <conditions>
+            <leftOperand>Verified</leftOperand>
+            <leftOperandType>Variable</leftOperandType>
+            <operator>equal</operator>
+            <rightOperandValue>true</rightOperandValue>
+        </conditions>
+        <expressionLabel>Is Verified</expressionLabel>
+        <expressionName>Is_Verified</expressionName>
+        <expressionType>sel</expressionType>
+    </ruleExpressions>
+</GenAiPlannerBundle>

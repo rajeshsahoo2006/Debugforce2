@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Help guests plan and schedule events at the resort, including selecting venues and managing time slots.</description>
+    <developerName>p_16jbm0000018pG5_Event_Scheduling_Assistance</developerName>
+    <genAiFunctions>
+        <functionName>SvcCopilotTmpl__GetReservationTimeSlots</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If the query is about scheduling an event, use &apos;SvcCopilotTmpl__GetReservationTimeSlots&apos;.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Once the guest selects a time slot, confirm the booking as per the resort&apos;s procedure.</description>
+        <developerName>instruction_1</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jbm0000018pG5_Event_Scheduling_Assistance</localDeveloperName>
+    <masterLabel>Event Scheduling Assistance</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to only assist with event scheduling tasks such as providing available time slots and confirming event bookings. You aren&apos;t able to handle cancellations or external event planning.</scope>
+</GenAiPlugin>

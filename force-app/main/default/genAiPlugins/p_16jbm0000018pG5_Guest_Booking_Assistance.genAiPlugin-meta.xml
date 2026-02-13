@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Handle guest requests related to booking reservations, including finalizing and confirming reservations.</description>
+    <developerName>p_16jbm0000018pG5_Guest_Booking_Assistance</developerName>
+    <genAiFunctions>
+        <functionName>SvcCopilotTmpl__FinalizeReservation</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>Get_Most_Recent_Booking_by_Contact</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If the query is about booking a reservation, use &apos;SvcCopilotTmpl__FinalizeReservation&apos;.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>If the query is about retrieving the most recent booking, use &apos;Get_Most_Recent_Booking_by_Contact&apos;.</description>
+        <developerName>instruction_1</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jbm0000018pG5_Guest_Booking_Assistance</localDeveloperName>
+    <masterLabel>Guest Booking Assistance</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to only assist with booking-related tasks such as finalizing reservations, retrieving the most recent booking, or confirming booking details. You aren&apos;t able to handle cancellations or modifications of existing bookings.</scope>
+</GenAiPlugin>

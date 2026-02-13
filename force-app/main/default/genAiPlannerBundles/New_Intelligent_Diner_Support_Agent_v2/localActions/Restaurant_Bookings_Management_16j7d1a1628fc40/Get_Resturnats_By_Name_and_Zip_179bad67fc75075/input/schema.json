@@ -1,0 +1,22 @@
+{
+  "required" : [ "userInputResturantZip" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "userInputResturantName" : {
+      "title" : "userInputResturantName",
+      "description" : "Capture the Restaurant Name that User Want to search",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "userInputResturantZip" : {
+      "title" : "userInputResturantZip",
+      "description" : "Capture the Restaurant Zip that User Want to search",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}

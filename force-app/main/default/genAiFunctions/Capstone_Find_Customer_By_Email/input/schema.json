@@ -1,0 +1,14 @@
+{
+  "required" : [ "varCustomerEmail" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "varCustomerEmail" : {
+      "title" : "varCustomerEmail",
+      "description" : "This will store the customer-provided email address. ",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

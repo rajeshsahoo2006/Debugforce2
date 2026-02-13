@@ -1,0 +1,37 @@
+{
+  "required" : [ "bookingId" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "bookingId" : {
+      "title" : "bookingId",
+      "description" : "This will store the booking ID for which it will modify the booking",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "userCacellationRequest" : {
+      "title" : "userCacellationRequest",
+      "description" : "This Variable will set true if the user request for a cancellation.",
+      "lightning:type" : "lightning__booleanType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "userInputModifyGuestCount" : {
+      "title" : "userInputModifyGuestCount",
+      "description" : "This will store the total guest count the user wants to update.",
+      "multipleOf" : 1.0E-34,
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "userInputNewDate" : {
+      "title" : "userInputNewDate",
+      "description" : "This will store the data and time the user wants to change in the Booking record in YYYY-MM-DDTHH:MM:SS UTC format",
+      "lightning:type" : "lightning__dateTimeStringType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}

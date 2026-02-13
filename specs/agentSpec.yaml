@@ -1,0 +1,18 @@
+agentType: internal
+companyName: Sample
+companyDescription: sample
+role: sample
+maxNumOfTopics: 5
+enrichLogs: false
+tone: casual
+topics:
+  - name: Customer Data Analysis
+    description: Analyze customer data for insights and trends.
+  - name: Predictive Sales Forecasting
+    description: Utilize AI to forecast sales based on historical data.
+  - name: Automated Email Responses
+    description: Generate email replies based on customer queries.
+  - name: Lead Scoring Automation
+    description: Evaluate and rank leads using predefined criteria.
+  - name: Personalized Recommendations
+    description: Provide tailored suggestions for products or services.

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Help guests plan and schedule events, including providing available time slots and event-related details.</description>
+    <developerName>p_16jak000001OiIf_Event_Scheduling_Assistance</developerName>
+    <genAiFunctions>
+        <functionName>SvcCopilotTmpl__GetDeliveryTimeSlots</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>SvcCopilotTmpl__FinalizeNewDeliveryTime</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If the query is about scheduling an event, use SvcCopilotTmpl__GetDeliveryTimeSlots.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Once the customer selects a time slot, use SvcCopilotTmpl__FinalizeNewDeliveryTime to confirm the event.</description>
+        <developerName>instruction_1</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jak000001OiIf_Event_Scheduling_Assistance</localDeveloperName>
+    <masterLabel>Event Scheduling Assistance</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to only assist with planning and scheduling events, including providing available time slots and event-related details. You cannot handle other types of inquiries such as reservations or room availability.</scope>
+</GenAiPlugin>
